@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unleash Kickstart — Jouw Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF6EE;
+  --cream-deep: #F2EBDC;
+  --paper: #FDFBF7;
+  --ink: #1F1A2E;
+  --ink-soft: #4A4458;
+  --ink-mute: #8A839A;
+  --purple: #6B3FE3;
+  --purple-deep: #4A2BB8;
+  --purple-soft: #E8DEFA;
+  --purple-tint: #F4EEFC;
+  --gold: #B89968;
+  --gold-deep: #8E7245;
+  --gold-soft: #F0E6D2;
+  --hairline: rgba(31, 26, 46, 0.10);
+  --hairline-soft: rgba(31, 26, 46, 0.05);
+  --green: #5C8A6E;
+  --green-soft: #E4EFE7;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 3px rgba(31,26,46,0.04), 0 4px 20px rgba(31,26,46,0.05);
+  --shadow-lg: 0 4px 12px rgba(31,26,46,0.06), 0 12px 40px rgba(31,26,46,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  padding-bottom: 80px;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Film grain overlay */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.font-serif { font-family: 'Fraunces', serif; font-optical-sizing: auto; }
+.font-script { font-family: 'Caveat', cursive; }
+
+.container { max-width: 760px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+
+/* ═══ HEADER ═══ */
+.hero {
+  text-align: center;
+  padding: 48px 24px 28px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 10.5px; font-weight: 500;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-deep);
+  margin-bottom: 22px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; width: 24px; height: 1px; background: var(--gold);
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.4em, 6vw, 3.6em);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--purple);
+  font-weight: 400;
+}
+.hero-script {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6em;
+  color: var(--gold-deep);
+  font-weight: 600;
+  margin: 4px 0 18px;
+  display: block;
+}
+.hero-sub {
+  font-size: 0.98em; color: var(--ink-soft); font-weight: 300;
+  line-height: 1.7; max-width: 520px; margin: 0 auto;
+}
+.hero-note {
+  font-size: 0.88em; color: var(--ink-soft); font-weight: 400;
+  background: var(--paper); border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm); padding: 14px 20px;
+  display: block; margin: 20px auto 0; max-width: 520px;
+  line-height: 1.6;
+}
+.hero-note strong { color: var(--purple); font-weight: 600; }
+
+/* ═══ SESSION META ═══ */
+.session-meta {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  justify-content: center;
+  margin: -4px 0 28px;
+}
+.meta-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--paper); border: 1px solid var(--hairline);
+  border-radius: 100px; padding: 7px 16px;
+  font-size: 10.5px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.meta-chip strong { color: var(--purple); font-weight: 600; }
+
+/* ═══ PROGRESS ═══ */
+.progress-wrap {
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 28px 30px;
+  margin: 0 0 36px;
+  box-shadow: var(--shadow);
+}
+.progress-top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 18px;
+}
+.progress-title {
+  font-family: 'Fraunces', serif;
+  font-size: 16px; font-weight: 500;
+  color: var(--ink); font-style: italic;
+}
+.progress-pct-wrap {
+  display: flex; align-items: baseline; gap: 6px;
+}
+.progress-pct {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 500;
+  color: var(--purple);
+  font-variation-settings: "opsz" 144;
+}
+.progress-pct-sub {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.progress-bar-track {
+  height: 6px; background: var(--cream-deep); border-radius: 100px;
+  overflow: hidden; margin-bottom: 22px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--gold));
+  border-radius: 100px;
+  transition: width 0.6s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+
+/* Phase pipeline */
+.phases {
+  display: flex; gap: 4px; margin-top: 20px;
+  border-top: 1px solid var(--hairline-soft); padding-top: 22px;
+  align-items: flex-start;
+}
+.phase { flex: 1; text-align: center; position: relative; }
+.phase-node {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid var(--hairline);
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 13px; font-weight: 500; color: var(--ink-mute);
+  margin: 0 auto 8px;
+  transition: all 0.35s;
+  position: relative;
+  font-style: italic;
+}
+.phase-node.active {
+  border-color: var(--purple);
+  background: var(--purple-tint);
+  color: var(--purple);
+  box-shadow: 0 0 0 4px rgba(107,63,227,0.08);
+}
+.phase-node.done {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold-deep);
+}
+.phase-node .check-badge {
+  display: none;
+  position: absolute; bottom: -2px; right: -2px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--gold); color: #fff;
+  font-size: 9px; font-weight: 700;
+  align-items: center; justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.phase-node.done .check-badge { display: flex; }
+.phase-label {
+  font-size: 9.5px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink-mute);
+  line-height: 1.3;
+}
+.phase-connector {
+  position: absolute; top: 22px; left: calc(50% + 24px);
+  width: calc(100% - 48px); height: 1.5px;
+  background: var(--hairline);
+  transition: background 0.35s;
+  z-index: 0;
+}
+.phase-connector.done { background: var(--gold); }
+.phase:last-child .phase-connector { display: none; }
+
+/* ═══ SECTION CARDS ═══ */
+.section-card {
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.section-card:hover { box-shadow: var(--shadow-lg); }
+
+.section-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 20px 24px;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.section-header.open { border-bottom-color: var(--hairline-soft); }
+
+.section-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 17px; font-weight: 500; font-style: italic;
+  flex-shrink: 0;
+}
+.section-meta { flex: 1; min-width: 0; }
+.section-name {
+  font-family: 'Fraunces', serif;
+  font-size: 17px; font-weight: 500;
+  color: var(--ink); margin-bottom: 3px;
+  letter-spacing: -0.01em;
+}
+.section-desc {
+  font-size: 13px; color: var(--ink-soft); font-weight: 300;
+  line-height: 1.5;
+}
+.section-pace {
+  display: inline-block;
+  font-family: 'Fraunces', serif;
+  font-size: 11px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-mute);
+  margin-top: 4px;
+  letter-spacing: 0.01em;
+}
+
+/* Section ring progress */
+.section-ring { flex-shrink: 0; margin-right: 4px; }
+.ring-bg { stroke: var(--cream-deep); }
+.ring-fill {
+  stroke: url(#ringGrad);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s cubic-bezier(.4,0,.2,1);
+}
+.ring-text {
+  font-family: 'Fraunces', serif;
+  font-size: 9px; font-weight: 500;
+  fill: var(--purple);
+}
+
+.section-chevron {
+  font-size: 10px; color: var(--ink-mute); transition: transform 0.25s; flex-shrink: 0;
+}
+.section-chevron.open { transform: rotate(180deg); color: var(--purple); }
+
+.section-body {
+  padding: 6px 24px 22px;
+  display: none;
+}
+.section-body.open { display: block; }
+
+.section-intro {
+  font-family: 'Fraunces', serif;
+  font-size: 14px; font-style: italic; color: var(--ink-soft);
+  line-height: 1.6; margin-bottom: 16px;
+  padding: 14px 16px;
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  border-left: 2px solid var(--gold);
+}
+
+/* ═══ TASKS ═══ */
+.task {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.task:hover { background: var(--cream); }
+.task:last-child { margin-bottom: 0; }
+
+.task-check {
+  width: 22px; height: 22px; border-radius: 7px;
+  border: 1.5px solid var(--hairline); background: var(--cream);
+  flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; cursor: pointer;
+}
+.task-check.done {
+  background: var(--purple);
+  border-color: var(--purple);
+}
+.task-check.done::after {
+  content: '✓'; color: white; font-size: 12px; font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.task-content { flex: 1; }
+.task-text {
+  font-size: 14.5px; font-weight: 400; color: var(--ink); line-height: 1.55;
+  transition: all 0.2s;
+}
+.task-text.done { text-decoration: line-through; color: var(--ink-mute); }
+.task-tip {
+  font-size: 12.5px; color: var(--ink-soft); font-style: italic;
+  margin-top: 5px; font-weight: 300; line-height: 1.55;
+}
+
+/* Badges */
+.badge-first {
+  display: inline-flex; align-items: center;
+  background: var(--purple-soft); border: 1px solid var(--purple-soft);
+  border-radius: 100px; padding: 2px 10px;
+  font-size: 9.5px; font-weight: 600;
+  color: var(--purple-deep); text-transform: uppercase; letter-spacing: 0.12em;
+  margin-left: 8px; vertical-align: middle;
+}
+
+/* ═══ TOOLBOX CARD ═══ */
+.toolbox-card {
+  background: linear-gradient(135deg, var(--cream) 0%, var(--gold-soft) 100%);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  margin-bottom: 14px;
+}
+.toolbox-card h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold-deep);
+  margin-bottom: 14px;
+}
+.toolbox-row {
+  display: flex; gap: 12px; align-items: flex-start;
+  margin-bottom: 14px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.toolbox-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.toolbox-emoji {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; flex-shrink: 0; margin-top: 0;
+  font-style: italic; color: var(--purple);
+  width: 32px;
+}
+.toolbox-name {
+  font-family: 'Fraunces', serif;
+  font-size: 15px; font-weight: 500;
+  color: var(--ink); margin-bottom: 3px;
+  letter-spacing: -0.01em;
+}
+.toolbox-detail {
+  font-size: 12.5px; color: var(--ink-soft); font-weight: 300;
+  line-height: 1.55;
+}
+
+/* ═══ NOTES ═══ */
+.notes-box {
+  width: 100%;
+  min-height: 130px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 400;
+  color: var(--ink); line-height: 1.65;
+  background: var(--cream);
+  resize: vertical;
+  outline: none;
+  transition: all 0.2s;
+}
+.notes-box:focus {
+  border-color: var(--purple);
+  background: var(--paper);
+  box-shadow: 0 0 0 3px rgba(107,63,227,0.08);
+}
+.notes-box::placeholder { color: var(--ink-mute); font-style: italic; }
+.notes-label {
+  font-family: 'Fraunces', serif;
+  font-size: 14px; font-weight: 500;
+  color: var(--ink); margin-bottom: 8px; display: block;
+  font-style: italic;
+}
+.notes-label .icon { color: var(--gold); margin-right: 4px; }
+
+.notes-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.notes-head .notes-label {
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 0;
+}
+.notes-copy {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 100px;
+  padding: 5px 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.notes-copy:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+  background: var(--purple-tint);
+}
+.notes-copy.copied {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--green-soft);
+}
+.notes-copy.empty {
+  border-color: var(--gold);
+  color: var(--gold-deep);
+  background: var(--gold-soft);
+}
+.notes-copy svg {
+  width: 11px; height: 11px;
+  stroke-width: 2;
+}
+
+/* ═══ QUOTE ═══ */
+.quote-banner {
+  background: linear-gradient(135deg, var(--purple-tint) 0%, var(--gold-soft) 100%);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 32px 32px 28px;
+  text-align: center;
+  margin: 36px 0 0;
+  position: relative;
+}
+.quote-banner::before {
+  content: '"';
+  position: absolute; top: 8px; left: 24px;
+  font-family: 'Fraunces', serif;
+  font-size: 80px; font-weight: 500;
+  color: var(--gold);
+  opacity: 0.4;
+  line-height: 1;
+}
+.quote-text {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2em; color: var(--ink); font-style: italic;
+  line-height: 1.6; font-weight: 400;
+  position: relative; z-index: 1;
+}
+.quote-text strong {
+  color: var(--purple);
+  font-weight: 500;
+  font-style: italic;
+}
+.quote-source {
+  font-family: 'Caveat', cursive;
+  font-size: 1.4em; font-weight: 600;
+  color: var(--gold-deep);
+  margin-top: 14px;
+}
+
+/* ═══ SECTION ICON COLORS ═══ */
+.icon-w1 { background: var(--purple-tint); color: var(--purple); }
+.icon-w2 { background: var(--gold-soft); color: var(--gold-deep); }
+.icon-w3 { background: var(--purple-soft); color: var(--purple-deep); }
+.icon-w4 { background: var(--cream-deep); color: var(--ink); }
+.icon-flow { background: var(--green-soft); color: var(--green); }
+.icon-tools { background: var(--green-soft); color: var(--green); }
+.icon-notes { background: var(--gold-soft); color: var(--gold-deep); }
+
+/* ═══ SAVE PILL ═══ */
+.save-pill {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--ink); color: var(--cream);
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 10px 18px; border-radius: 100px;
+  opacity: 0; transform: translateY(10px);
+  transition: all 0.3s; pointer-events: none;
+  z-index: 100;
+  box-shadow: var(--shadow-lg);
+}
+.save-pill.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 500px) {
+  .hero { padding: 32px 16px 20px; }
+  .progress-wrap { padding: 22px 20px; }
+  .section-header { padding: 16px 18px; }
+  .section-body { padding: 4px 18px 18px; }
+  .phases { gap: 3px; }
+  .phase-label { font-size: 8.5px; letter-spacing: 0.1em; }
+  .phase-node { width: 36px; height: 36px; font-size: 11px; }
+  .phase-connector { top: 18px; left: calc(50% + 20px); width: calc(100% - 40px); }
+  .quote-banner { padding: 26px 22px 22px; }
+  .quote-banner::before { font-size: 60px; top: 4px; left: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SVG defs for ring gradients -->
+<svg style="position:absolute;width:0;height:0">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B3FE3"/>
+      <stop offset="100%" stop-color="#B89968"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Unleash Kickstart · Pilot · 1-1 Client Dashboard</div>
+    <h1>Van ruis<br>naar <em>regie</em></h1>
+    <span class="hero-script">jouw traject</span>
+    <p class="hero-sub">
+      Dit is jouw werkruimte voor de Kickstart. Hier staat wat er in jouw traject gebeurt, wat jij oppakt, en waar je vragen kunt stellen. Vink af terwijl je gaat. Je voortgang wordt automatisch opgeslagen.
+    </p>
+    <div class="hero-note">
+      💜 Geen druk om alles in één keer goed te doen. <strong>Iedereen heeft een ander startpunt</strong>, dus volg je eigen tempo. Vragen stel je in de community, privé zaken deel je in je private channel met mij.
+    </div>
+  </div>
+
+  <!-- SESSION META -->
+  <div class="session-meta">
+    <div class="meta-chip">📅 <strong>Pilot</strong></div>
+    <div class="meta-chip">🗺️ 4 fasen</div>
+    <div class="meta-chip">✦ 1-1 traject</div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="progress-title">Jouw kickstart</span>
+      <div class="progress-pct-wrap">
+        <span class="progress-pct" id="pctLabel">0</span>
+        <span class="progress-pct-sub">%</span>
+      </div>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-connector" id="conn1"></div>
+        <div class="phase-node" id="phase1">i</div>
+        <div class="phase-label">Intake</div>
+      </div>
+      <div class="phase">
+        <div class="phase-connector" id="conn2"></div>
+        <div class="phase-node" id="phase2">1</div>
+        <div class="phase-label">Fase 1</div>
+      </div>
+      <div class="phase">
+        <div class="phase-connector" id="conn3"></div>
+        <div class="phase-node" id="phase3">2</div>
+        <div class="phase-label">Fase 2</div>
+      </div>
+      <div class="phase">
+        <div class="phase-connector" id="conn4"></div>
+        <div class="phase-node" id="phase4">3</div>
+        <div class="phase-label">Fase 3</div>
+      </div>
+      <div class="phase">
+        <div class="phase-node" id="phase5">4</div>
+        <div class="phase-label">Fase 4</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- INTAKE -->
+  <div class="section-card">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon icon-w1">i</div>
+      <div class="section-meta">
+        <div class="section-name">Intake & fundament</div>
+        <div class="section-desc">De basis op orde zodat je vanaf dag 1 kunt creëren in plaats van rommelen met setup.</div>
+      </div>
+      <svg class="section-ring" width="38" height="38" viewBox="0 0 36 36">
+        <circle class="ring-bg" cx="18" cy="18" r="14" fill="none" stroke-width="3"/>
+        <circle class="ring-fill" cx="18" cy="18" r="14" fill="none" stroke-width="3" stroke-dasharray="87.96" stroke-dashoffset="87.96" data-section="sec1"/>
+        <text class="ring-text" x="18" y="21" text-anchor="middle" data-section-text="sec1">0/8</text>
+      </svg>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body open" data-section="sec1">
+
+      <div class="section-intro">
+        Een rustige start. We zorgen dat je weet wat je gaat doen, dat alles werkt, en dat je weet waar je terechtkunt met je vragen. Doe dit voordat je aan fase 1 begint.
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s1t1">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Intake-vragenlijst invullen <span class="badge-first">Eerst dit</span></div>
+          <div class="task-tip">Geen test, geen huiswerk. Gewoon mij vertellen waar je staat, wat je doet, en waar het schuurt. Eerlijk werkt beter dan netjes.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s1t2">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Account aangemaakt in Lipa</div>
+          <div class="task-tip">Lipa is jouw Go High Level omgeving. Hier komt alles samen: je dashboard, de community, je private channel met mij, Ask AI, en de learning module. Even inloggen en rondkijken voordat je verder gaat.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s1t3">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Je eigen dashboard ingericht in Lipa</div>
+          <div class="task-tip">Naam, foto, basisinstellingen. Maak het van jou zodat het voelt als jouw werkplek voor het traject.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s1t4">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Accounts gekoppeld in Lipa: social media en (optioneel) mail</div>
+          <div class="task-tip">Door je accounts te koppelen kan Ask AI binnen Lipa met jouw echte content werken. Geen losse copy-paste meer tussen tabs. Mail koppelen is een keuze, social media raad ik aan.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s1t5">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Externe AI-tool klaar: ChatGPT, Claude of Gemini</div>
+          <div class="task-tip">Ask AI binnen Lipa is je basis. Voor de momenten dat je dieper wilt graven of een tweede mening wilt, is een externe tool handig om naast te hebben. Een betaald account is geen voorwaarde maar wel een aanrader.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s1t6">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Kijkje genomen in The Collective en jezelf voorgesteld</div>
+          <div class="task-tip">Eén bericht, één foto, één zin over waar je nu staat. Het hoeft niet perfect, het hoeft alleen echt. Dit is waar je vragen stelt en je voortgang deelt tijdens het traject.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s1t7">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Je private channel met mij gevonden in Lipa</div>
+          <div class="task-tip">Voor privé vragen die niet in de community thuishoren. Algemene sparringsvragen plaats je in de community, daar kunnen andere deelnemers ook van leren.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s1t8">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Persoonlijke introductie: voice memo of doc gedeeld met mij</div>
+          <div class="task-tip">Neem een voice memo op of typ het in een kort doc: wie ben je, waar sta je nu, en waar verlang je naar in deze Kickstart. Spreek of schrijf vrij. Deel het met mij via je private channel.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- FASE 1 -->
+  <div class="section-card">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon icon-w2">1</div>
+      <div class="section-meta">
+        <div class="section-name">Fase 1 — AI leren wat jij weet</div>
+        <div class="section-desc">We leggen de basis: jouw aanpak, jouw klant, en de eerste hulpmiddelen waarmee je gaat werken.</div>
+        <div class="section-pace">Richttijd: ~ week 1</div>
+      </div>
+      <svg class="section-ring" width="38" height="38" viewBox="0 0 36 36">
+        <circle class="ring-bg" cx="18" cy="18" r="14" fill="none" stroke-width="3"/>
+        <circle class="ring-fill" cx="18" cy="18" r="14" fill="none" stroke-width="3" stroke-dasharray="87.96" stroke-dashoffset="87.96" data-section="sec2"/>
+        <text class="ring-text" x="18" y="21" text-anchor="middle" data-section-text="sec2">0/4</text>
+      </svg>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" data-section="sec2">
+
+      <div class="section-intro">
+        AI is alleen zo goed als wat jij erin stopt. In deze fase maken we jouw aanpak en jouw klant expliciet, zodat alle hulpmiddelen die je daarna gebruikt op jouw werkelijkheid zijn gebouwd.
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s2t1">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Braindump: jouw aanpak in jouw woorden <span class="badge-first">Eerst dit</span></div>
+          <div class="task-tip">Twee manieren om dit te doen. Spreek het vrij uit als voice memo, zoals je tegen je beste klant zou praten. Of gebruik de skill met artifact die ik je aanlever, die loodst je gestructureerd door de vragen. Kies wat voor jou werkt.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s2t2">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Jouw ideale klant in detail beschrijven</div>
+          <div class="task-tip">Niet de marketing-versie. De échte versie. Wat houdt ze 's nachts wakker? Welke taal gebruikt ze zelf? Ik geef je prompts om hier diep in te gaan.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s2t3">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Skills en artifacts bekijken die ik je aanlever</div>
+          <div class="task-tip">Geen template, geen kopie. Praktische hulpmiddelen die je kunt installeren en aanpassen op jouw ideale klant en jouw aanbod. Kies wat past, sla over wat niet past.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s2t4">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Eerste inzichten of vragen delen in de community</div>
+          <div class="task-tip">Wat viel je op tijdens de braindump? Welke prompt werkte verrassend goed of niet? Dit is waar de groep van elkaar leert.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- FASE 2 -->
+  <div class="section-card">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon icon-w3">2</div>
+      <div class="section-meta">
+        <div class="section-name">Fase 2 — Content uit je systeem</div>
+        <div class="section-desc">Nu AI weet hoe jij denkt, ga je content maken die klinkt zoals jij.</div>
+        <div class="section-pace">Richttijd: ~ week 2</div>
+      </div>
+      <svg class="section-ring" width="38" height="38" viewBox="0 0 36 36">
+        <circle class="ring-bg" cx="18" cy="18" r="14" fill="none" stroke-width="3"/>
+        <circle class="ring-fill" cx="18" cy="18" r="14" fill="none" stroke-width="3" stroke-dasharray="87.96" stroke-dashoffset="87.96" data-section="sec3"/>
+        <text class="ring-text" x="18" y="21" text-anchor="middle" data-section-text="sec3">0/4</text>
+      </svg>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" data-section="sec3">
+
+      <div class="section-intro">
+        Het uitvoerende werk dat je elke week leegtrekt, halen we in deze fase weg. Niet door minder te doen, maar door slimmer te werken.
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s3t1">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Content-workflow opzetten: van idee naar output met AI <span class="badge-first">Eerst dit</span></div>
+          <div class="task-tip">Je bouwt voort op wat je in fase 1 hebt vastgelegd. De prompts en skills die ik aanlever zijn je vertrekpunt. Doel: van idee naar bruikbare output in een fractie van de tijd.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s3t2">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Drie stukken content gemaakt met je nieuwe systeem</div>
+          <div class="task-tip">Niet morgen. In deze fase. Niet perfect, wel echt. Live zetten als je het ziet zitten.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s3t3">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Hergebruik: één idee uitwerken naar meerdere kanalen</div>
+          <div class="task-tip">Eén opname of post wordt een nieuwsbrief, drie reels, en een uitgewerkt artikel. Hier ligt jouw grootste tijdwinst.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s3t4">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Voortgang of inzichten delen in de community</div>
+          <div class="task-tip">Wat werkte verrassend goed? Waar liep je vast? De groep leert mee van wat jij ontdekt.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- FASE 3 -->
+  <div class="section-card">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon icon-w4">3</div>
+      <div class="section-meta">
+        <div class="section-name">Fase 3 — Aanbod en zichtbaarheid scherpen</div>
+        <div class="section-desc">Jouw aanpak en content staat. Nu maken we jouw aanbod en zichtbaarheid net zo scherp.</div>
+        <div class="section-pace">Richttijd: ~ week 3</div>
+      </div>
+      <svg class="section-ring" width="38" height="38" viewBox="0 0 36 36">
+        <circle class="ring-bg" cx="18" cy="18" r="14" fill="none" stroke-width="3"/>
+        <circle class="ring-fill" cx="18" cy="18" r="14" fill="none" stroke-width="3" stroke-dasharray="87.96" stroke-dashoffset="87.96" data-section="sec4"/>
+        <text class="ring-text" x="18" y="21" text-anchor="middle" data-section-text="sec4">0/4</text>
+      </svg>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" data-section="sec4">
+
+      <div class="section-intro">
+        Jouw aanbod is alleen zo sterk als je het kunt verwoorden. Met AI als sparringpartner brengen we het naar een ander niveau.
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s4t1">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Aanbod onder de loep: wat sta jij voor, wat lever je <span class="badge-first">Eerst dit</span></div>
+          <div class="task-tip">AI helpt je formuleren wat in je hoofd al duidelijk is maar wat op papier nog vaag wordt. We gaan voor verlichting, niet voor verzwaring.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s4t2">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Aanbod-tekst of sales-pagina herschreven met je systeem</div>
+          <div class="task-tip">Geen template-tekst. Jouw aanbod, jouw woorden, jouw klant. AI versnelt, jij beslist.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s4t3">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Eén zichtbaarheids-actie die buiten je comfort ligt</div>
+          <div class="task-tip">Voor de camera, een mailtje naar je lijst, een gewaagde post. Eén kleine doorbraak in deze fase brengt je echt in beweging.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s4t4">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Voortgang en inzichten delen in de community</div>
+          <div class="task-tip">Wat heeft het opgeleverd? Welke reactie kreeg je? De groep leert mee van jouw experimenten.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- FASE 4 -->
+  <div class="section-card">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon icon-w1">4</div>
+      <div class="section-meta">
+        <div class="section-name">Fase 4 — Verankeren en doorpakken</div>
+        <div class="section-desc">Wat je hebt opgebouwd, blijvend maken zodat het in je ritme landt.</div>
+        <div class="section-pace">Richttijd: ~ week 4</div>
+      </div>
+      <svg class="section-ring" width="38" height="38" viewBox="0 0 36 36">
+        <circle class="ring-bg" cx="18" cy="18" r="14" fill="none" stroke-width="3"/>
+        <circle class="ring-fill" cx="18" cy="18" r="14" fill="none" stroke-width="3" stroke-dasharray="87.96" stroke-dashoffset="87.96" data-section="sec5"/>
+        <text class="ring-text" x="18" y="21" text-anchor="middle" data-section-text="sec5">0/4</text>
+      </svg>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" data-section="sec5">
+
+      <div class="section-intro">
+        Doorbreken is de helft. De andere helft is dat je het volhoudt. In deze fase leg je daar je fundament voor.
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s5t1">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Je AI-systeem documenteren in jouw eigen handboek <span class="badge-first">Eerst dit</span></div>
+          <div class="task-tip">Een kort doc met je prompts, je workflows, je shortcuts. Over een maand denk je: hoe deed ik dat ook alweer? Dan ben je blij dat het ergens staat.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s5t2">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Wekelijkse ritme bepalen voor de komende drie maanden</div>
+          <div class="task-tip">Wanneer maak je content, wanneer plan je, wanneer reflecteer je. Niet meer dan twee blokken per week, anders houd je het niet vol.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s5t3">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Reflectie: wat is er in dit traject verschoven</div>
+          <div class="task-tip">Concreet en gevoelsmatig. Wat doe je nu anders dan toen je begon. Wat voel je nu anders. Schrijf het op in de notes onderaan.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s5t4">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Volgende stap voor jezelf bepalen en delen in de community</div>
+          <div class="task-tip">Wat ga je vasthouden? Wat is je eerstvolgende richting? Deel het, dan houden we elkaar scherp.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- TIJDENS DE KICKSTART (DOORLOPEND) -->
+  <div class="section-card">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon icon-flow">∞</div>
+      <div class="section-meta">
+        <div class="section-name">Tijdens de Kickstart</div>
+        <div class="section-desc">Acties die niet aan een specifieke fase vastzitten. Vink af zodra je ze hebt gedaan.</div>
+      </div>
+      <svg class="section-ring" width="38" height="38" viewBox="0 0 36 36">
+        <circle class="ring-bg" cx="18" cy="18" r="14" fill="none" stroke-width="3"/>
+        <circle class="ring-fill" cx="18" cy="18" r="14" fill="none" stroke-width="3" stroke-dasharray="87.96" stroke-dashoffset="87.96" data-section="sec6"/>
+        <text class="ring-text" x="18" y="21" text-anchor="middle" data-section-text="sec6">0/3</text>
+      </svg>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" data-section="sec6">
+
+      <div class="task" onclick="tap(this)" data-id="s6t1">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Masterclass bijgewoond of replay bekeken</div>
+          <div class="task-tip">De live masterclass plannen we tijdens de Kickstart. Datum krijg je via de community. Niet kunnen erbij zijn? De replay komt in de learning module in Lipa.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s6t2">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Skills geïnstalleerd op basis van jouw ideale klant en aanbod</div>
+          <div class="task-tip">De skills en artifacts die ik aanlever zijn vertrekpunten. Pas ze aan met wat je in fase 1 hebt vastgelegd zodat ze echt voor jou werken.</div>
+        </div>
+      </div>
+
+      <div class="task" onclick="tap(this)" data-id="s6t3">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-text">Wekelijks actief in de community</div>
+          <div class="task-tip">Een vraag, een win, een twijfel. Zichtbaar blijven in de groep is hoe je de momentum vasthoudt en hoe je leert van wat anderen ervaren.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- TOOLBOX -->
+  <div class="section-card">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon icon-tools">✦</div>
+      <div class="section-meta">
+        <div class="section-name">Jouw toolbox</div>
+        <div class="section-desc">Alles wat je hebt naast het traject. Bewaar deze sectie als referentie.</div>
+      </div>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body" data-section="toolbox">
+
+      <div class="toolbox-card">
+        <h4>Wat zit er in je Kickstart</h4>
+
+        <div class="toolbox-row">
+          <div class="toolbox-emoji">📱</div>
+          <div>
+            <div class="toolbox-name">Coach in je broekzak</div>
+            <div class="toolbox-detail">Ik ben bereikbaar via je private channel in Lipa voor privé zaken. Geen vooraf ingeplande calls. Algemene vragen plaats je in de community, daar leren anderen mee. Response binnen 24u op werkdagen.</div>
+          </div>
+        </div>
+
+        <div class="toolbox-row">
+          <div class="toolbox-emoji">◐</div>
+          <div>
+            <div class="toolbox-name">The Collective</div>
+            <div class="toolbox-detail">De community tijdens de Unleash Kickstart waar je vragen stelt, voortgang deelt en spart met andere deelnemers. Dit is jouw spar-plek, niet een nieuwsbrief om te lurken. Actief meedoen levert het meeste op.</div>
+          </div>
+        </div>
+
+        <div class="toolbox-row">
+          <div class="toolbox-emoji">🎓</div>
+          <div>
+            <div class="toolbox-name">Masterclass AI</div>
+            <div class="toolbox-detail">Een live sessie tijdens de Kickstart, datum volgt. Kun je er niet bij zijn, dan staat de replay onbeperkt voor je klaar in de learning module.</div>
+          </div>
+        </div>
+
+        <div class="toolbox-row">
+          <div class="toolbox-emoji">⧉</div>
+          <div>
+            <div class="toolbox-name">Skills & artifacts</div>
+            <div class="toolbox-detail">Praktische hulpmiddelen die ik je aanlever. Installeer wat past bij jouw ideale klant en aanbod, sla over wat niet past. Niet bedoeld als kant-en-klaar, wel als vertrekpunt.</div>
+          </div>
+        </div>
+
+        <div class="toolbox-row">
+          <div class="toolbox-emoji">📚</div>
+          <div>
+            <div class="toolbox-name">Learning module in Lipa</div>
+            <div class="toolbox-detail">De course onder Learning waar je per fase materialen, uitleg en stappen terugvindt. Hier komt ook de masterclass-replay te staan.</div>
+          </div>
+        </div>
+
+        <div class="toolbox-row">
+          <div class="toolbox-emoji">⌁</div>
+          <div>
+            <div class="toolbox-name">Dit dashboard</div>
+            <div class="toolbox-detail">Jouw werkruimte voor het traject. Vink af, schrijf notes, kom terug. Alles wordt automatisch bewaard.</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- NOTES -->
+  <div class="section-card">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon icon-notes">✎</div>
+      <div class="section-meta">
+        <div class="section-name">Reflectie & notes</div>
+        <div class="section-desc">Schrijf hier mee terwijl je gaat. Voor jezelf, of om mee te nemen naar de community.</div>
+      </div>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body open" data-section="notes">
+
+      <div class="notes-head">
+        <label class="notes-label" for="notes-wins"><span class="icon">◆</span> Mijn wins deze fase</label>
+        <button class="notes-copy" type="button" onclick="copyNote(this, 'notes-wins')" aria-label="Kopieer wins">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-label">Kopieer</span>
+        </button>
+      </div>
+      <textarea class="notes-box" id="notes-wins" placeholder="Wat heeft gewerkt. Wat is er verschoven. Klein of groot, alles telt. Bijvoorbeeld: ik heb voor het eerst in een uur een post gemaakt waar ik tevreden over ben. Of: ik heb mezelf horen praten in mijn braindump en realiseer dat dit is hoe ik eigenlijk wil klinken." oninput="saveNotes()"></textarea>
+
+      <div style="height:18px"></div>
+
+      <div class="notes-head">
+        <label class="notes-label" for="notes-questions"><span class="icon">◇</span> Vragen voor in de community</label>
+        <button class="notes-copy" type="button" onclick="copyNote(this, 'notes-questions')" aria-label="Kopieer vragen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-label">Kopieer</span>
+        </button>
+      </div>
+      <textarea class="notes-box" id="notes-questions" placeholder="Waar twijfel je over. Wat snap je niet. Waar wil je dat de groep met je meekijkt. Hoe specifieker je het opschrijft, hoe scherper we het kunnen aanpakken." oninput="saveNotes()"></textarea>
+
+      <div style="height:18px"></div>
+
+      <div class="notes-head">
+        <label class="notes-label" for="notes-wtf"><span class="icon">✦</span> Wat schuurt of vastloopt</label>
+        <button class="notes-copy" type="button" onclick="copyNote(this, 'notes-wtf')" aria-label="Kopieer schuren">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-label">Kopieer</span>
+        </button>
+      </div>
+      <textarea class="notes-box" id="notes-wtf" placeholder="De stukjes waar je vastliep. Wat voelde zwaar, wat voelde fout, wat snapte je niet. Hier hoeft niks netjes te zijn. Deze noteer je voor jezelf, en deelt wat je wilt delen in de community of je private channel." oninput="saveNotes()"></textarea>
+
+      <div style="height:18px"></div>
+
+      <div class="notes-head">
+        <label class="notes-label" for="notes-insights"><span class="icon">◈</span> Inzichten en aha-momenten</label>
+        <button class="notes-copy" type="button" onclick="copyNote(this, 'notes-insights')" aria-label="Kopieer inzichten">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-label">Kopieer</span>
+        </button>
+      </div>
+      <textarea class="notes-box" id="notes-insights" placeholder="De dingen die kwartjes lieten vallen. De zinnen die AI uitspuugde die je verraste. De gedachten over jouw business die opeens helder werden." oninput="saveNotes()"></textarea>
+
+    </div>
+  </div>
+
+
+  <!-- QUOTE BANNER -->
+  <div class="quote-banner">
+    <div class="quote-text">
+      Doorbreken gebeurt niet in één moment.<br>
+      Het gebeurt in <strong>de stappen die je zet</strong><br>
+      terwijl niemand kijkt.
+    </div>
+    <div class="quote-source">— Anouk</div>
+  </div>
+
+</div>
+
+<div class="save-pill" id="savePill">✓ Opgeslagen</div>
+
+<script>
+const STORAGE_KEY = 'unleash_kickstart_dashboard_v1';
+
+const SECTION_TASKS = {
+  sec1: ['s1t1','s1t2','s1t3','s1t4','s1t5','s1t6','s1t7','s1t8'],
+  sec2: ['s2t1','s2t2','s2t3','s2t4'],
+  sec3: ['s3t1','s3t2','s3t3','s3t4'],
+  sec4: ['s4t1','s4t2','s4t3','s4t4'],
+  sec5: ['s5t1','s5t2','s5t3','s5t4'],
+  sec6: ['s6t1','s6t2','s6t3'],
+};
+
+const PHASE_MAP = ['sec1','sec2','sec3','sec4','sec5'];
+
+const ALL_TASK_IDS = Object.values(SECTION_TASKS).flat();
+const CIRCUMFERENCE = 2 * Math.PI * 14;
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch(e) { return {}; }
+}
+function saveState(state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  showToast();
+}
+
+let toastTimer;
+function showToast() {
+  const p = document.getElementById('savePill');
+  p.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => p.classList.remove('show'), 2200);
+}
+
+function tap(el) {
+  const check = el.querySelector('.task-check');
+  const text = el.querySelector('.task-text');
+  const id = el.dataset.id;
+  const isDone = check.classList.toggle('done');
+  text.classList.toggle('done', isDone);
+  const state = loadState();
+  state[id] = isDone;
+  saveState(state);
+  updateAll();
+}
+
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.section-chevron');
+  const isOpen = body.classList.toggle('open');
+  header.classList.toggle('open', isOpen);
+  chevron.classList.toggle('open', isOpen);
+}
+
+let noteTimer;
+function saveNotes() {
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const state = loadState();
+    state['notes-wins'] = document.getElementById('notes-wins').value;
+    state['notes-questions'] = document.getElementById('notes-questions').value;
+    state['notes-wtf'] = document.getElementById('notes-wtf').value;
+    state['notes-insights'] = document.getElementById('notes-insights').value;
+    saveState(state);
+  }, 400);
+}
+
+async function copyNote(btn, id) {
+  const el = document.getElementById(id);
+  const lbl = btn.querySelector('.copy-label');
+  const originalText = lbl.textContent;
+
+  if (!el || !el.value.trim()) {
+    btn.classList.add('empty');
+    lbl.textContent = 'Nog leeg';
+    setTimeout(() => {
+      btn.classList.remove('empty');
+      lbl.textContent = originalText;
+    }, 1500);
+    return;
+  }
+
+  let success = false;
+  try {
+    await navigator.clipboard.writeText(el.value);
+    success = true;
+  } catch (e) {
+    try {
+      el.select();
+      document.execCommand('copy');
+      el.setSelectionRange(0, 0);
+      el.blur();
+      success = true;
+    } catch (e2) {
+      console.error('Copy failed', e2);
+    }
+  }
+
+  if (success) {
+    btn.classList.add('copied');
+    lbl.textContent = 'Gekopieerd';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      lbl.textContent = originalText;
+    }, 1500);
+  }
+}
+
+function updateAll() {
+  const state = loadState();
+  const totalDone = ALL_TASK_IDS.filter(id => state[id]).length;
+  const totalAll  = ALL_TASK_IDS.length;
+  const pct = Math.round((totalDone / totalAll) * 100);
+
+  document.getElementById('pctLabel').textContent = pct;
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  Object.entries(SECTION_TASKS).forEach(([sec, ids]) => {
+    const done = ids.filter(id => state[id]).length;
+    const total = ids.length;
+    const ring = document.querySelector(`.ring-fill[data-section="${sec}"]`);
+    const txt  = document.querySelector(`[data-section-text="${sec}"]`);
+    if (ring) ring.style.strokeDashoffset = CIRCUMFERENCE * (1 - done / total);
+    if (txt) txt.textContent = `${done}/${total}`;
+  });
+
+  PHASE_MAP.forEach((sec, i) => {
+    const ids = SECTION_TASKS[sec] || [];
+    const anyStarted = ids.some(id => state[id]);
+    const allDone    = ids.length > 0 && ids.every(id => state[id]);
+    const node = document.getElementById('phase' + (i + 1));
+    const conn = document.getElementById('conn' + (i + 1));
+
+    if (node) {
+      const label = node.textContent;
+      node.className = 'phase-node';
+      if (allDone) node.classList.add('done');
+      else if (anyStarted) node.classList.add('active');
+    }
+    if (conn) {
+      conn.className = 'phase-connector';
+      if (allDone) conn.classList.add('done');
+    }
+  });
+}
+
+function restore() {
+  const state = loadState();
+  ALL_TASK_IDS.forEach(id => {
+    if (state[id]) {
+      const el = document.querySelector(`[data-id="${id}"]`);
+      if (el) {
+        el.querySelector('.task-check').classList.add('done');
+        el.querySelector('.task-text').classList.add('done');
+      }
+    }
+  });
+  ['notes-wins','notes-questions','notes-wtf','notes-insights'].forEach(id => {
+    if (state[id]) {
+      const el = document.getElementById(id);
+      if (el) el.value = state[id];
+    }
+  });
+  updateAll();
+}
+
+restore();
+</script>
+</body>
+</html>
